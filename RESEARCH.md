@@ -1,5 +1,9 @@
 # Erdős 892 — domination by a primitive sequence
 
+## Priority correction (23 December 2026)
+
+The [T4ZK37 review](https://erdosproblemaday.com/submission/t4zk37) is **PARTIAL**. The original search missed [z0lw/erdos-892-chain-rounding](https://github.com/z0lw/erdos-892-chain-rounding/tree/f695aef00526a6a08693d5c720477a4b4eab90f7). Its 13 December Lean results predate our [22 December submission version](https://github.com/jsprieto10/erdos-892/tree/5f72cf2f6b69fddef179627fe742830e6435248a). The project credits OpenAI Codex under the repository owner's direction. Its `simultaneous_expand` at $K=1$ is Theorem 2, and `uniform_rounding` supplies the sequence implication of Theorem 1. The earlier elementary proof also uses prime cells, averaging and a decreasing threshold. We withdraw novelty claims for the results and make none for the proof technique. We inspected the earlier statements and dated commits; the reviewers report compiling the Lean source. They did not verify §§2–6 of our proof line by line. The remaining notes below record the original search, not the current priority assessment.
+
 ## Scope (22 December 2026)
 
 The [catalog](https://github.com/teorth/erdosproblems) and [tracker](https://erdosproblemaday.com/problem/892) list the [problem](https://www.erdosproblems.com/892) as open. [Erdős 1980, p. 101](https://users.renyi.hu/~p_erdos/1980-03.pdf#page=13) asks to characterize increasing sequences of positive integers b for which some increasing primitive sequence a satisfies a_n ≤ C b_n; a second question prescribes positive densities at powers of two. [Erdős, Sárközy, Szemerédi, pp. 37 and 41–42](https://users.renyi.hu/~p_erdos/1970-09.pdf#page=7) ask in particular if the condition holds whenever no two **incomparable** elements of B have gcd in B. Primitivity means no distinct terms divide one another. B need not itself be primitive.
@@ -12,7 +16,7 @@ The [July report](https://erdosproblemaday.com/report/892) surveys criteria for 
 * For the domination problem, test the LP of nonnegative weights f(m) with sum ≤1 on all finite divisibility chains and prefix weights ≥n up to C b_n. Necessity follows using the characteristic function. Unlike enumeration, sufficiency would permit a flow test. A single common uniform threshold rounds each chain, but expectation at each cutoff does not imply simultaneous success.
 * For the gcd condition the proper multipliers m>1 with bm in B are pairwise noncoprime, for each fixed b in B. Long chains are allowed. Look for an argument using this restriction rather than ruling out comparabilities.
 
-## Prior work update and proposed new result
+## Original search (superseded by the priority correction)
 
 [Phal and Gemini](https://github.com/shubhamphal/erdos-892/blob/60f362be1754a361c2bca8d6663a366afc58a92b/paper/erdos_892.pdf) already answer the gcd question with a universal 16384 bound. The [combinatorial criterion](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7834) addresses general sequences by inclusion–exclusion and compactness. [Davis's audit](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/erdos-primitive-sequence/REVIEW.md) separates the questions. We make no claim of the first iff criterion or a new gcd answer. The target now is a genuinely fractional, polynomial-in-the-largest-cutoff test for **arbitrary** demands, via a universal prefix rounding theorem. Its application would extend the transport theorem to variable, vanishing densities.
 
@@ -26,4 +30,4 @@ Run `python3 -I check.py` with Python 3.10 or later and assertions enabled. On P
 
 Three separate AI referees read the manuscript without being given a verdict. They tested the marker supply, order of thresholds, dependence on cutoffs, multiplicities (including repeated primes in expanded tuples), fixed-density removal of dilation, the gcd compression, scope and prior art. One independently ran the checker. Revisions specify the disjoint bins, positive grid widths, charge for unselected shapes and the total merger cost; these were rechecked. We also clarified the late-cutoff lower bound, the disappearing-index argument, attribution to Codex for Cinna Davis's project, and the role of suffix distortion. No remaining objection was identified. This is not human review, a machine-checked proof or a guarantee of priority.
 
-Next: seek external scrutiny of the universal rounding theorem, especially the last-gap marking step and the conversion of averaged mass into simultaneous prefix counts. Do not present the earlier formulations, gcd or density-peak results as new.
+Next: retain the attribution correction alongside the historical version. Before any future novelty claim, compare the specific assertion and method against the earlier repository's elementary, linear-programming and companion papers. Do not resubmit the known theorem as a new solution.
